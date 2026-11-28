@@ -1,0 +1,164 @@
+@AddisEats.Api_HostAddress = http://localhost:5106
+
+### Register a customer account
+POST {{AddisEats.Api_HostAddress}}/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "name": "Abebe Example",
+  "ethiopianMobileNumber": "+251911123456",
+  "password": "<private-password-of-at-least-12-characters>"
+}
+
+###
+# @name login
+POST {{AddisEats.Api_HostAddress}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "ethiopianMobileNumber": "+251911123456",
+  "password": "<same-private-password>"
+}
+
+###
+# @name refresh
+POST {{AddisEats.Api_HostAddress}}/api/v1/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{login.response.body.$.refreshToken}}"
+}
+
+###
+POST {{AddisEats.Api_HostAddress}}/api/v1/auth/logout
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refresh.response.body.$.refreshToken}}"
+}
+
+###
+GET {{AddisEats.Api_HostAddress}}/api/v1/users/{{login.response.body.$.user.id}}
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Accept: application/json
+
+###
+POST {{AddisEats.Api_HostAddress}}/api/v1/menu-items
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json
+
+{
+  "id": 100,
+  "name": "Example Menu Item",
+  "category": "Main",
+  "price": 200
+}
+
+###
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants?page=1&limit=5
+Accept: application/json
+
+###
+
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants?page=2&limit=5
+Accept: application/json
+
+###
+
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants/1
+Accept: application/json
+
+###
+
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants/12/menu-items
+Accept: application/json
+
+###
+
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants/999/menu-items
+Accept: application/json
+
+###
+
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants?areas=Bole&areas=Piassa
+Accept: application/json
+
+###
+
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants?maxFeeEtb=30
+Accept: application/json
+
+###
+
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants/abc
+Accept: application/json
+
+###
+
+GET {{AddisEats.Api_HostAddress}}/api/v1/orders/1
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Accept: application/json
+
+###
+
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json
+X-Correlation-Id: 00000000-0000-4000-8000-000000000124
+
+{
+  "restaurantId": 1,
+  "customerName": "Abebe Example",
+  "customerPhone": "+251911000000",
+  "deliveryAddress": "Bole, Addis Ababa, near Edna Mall",
+  "items": [
+    {
+      "menuItemId": 2,
+      "quantity": 1
+    }
+  ]
+}
+
+###
+
+PATCH {{AddisEats.Api_HostAddress}}/api/v1/orders/1
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json
+
+{
+  "status": "Accepted"
+}
+
+###
+
+GET {{AddisEats.Api_HostAddress}}/admin
+Accept: application/json
+
+###
+
+GET {{AddisEats.Api_HostAddress}}/admin
+Authorization: Bearer {{login.response.body.$.accessToken}}
+X-Admin-Key: admin-secret
+Accept: application/json
+
+###
+
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants/1
+X-Correlation-Id: 00000000-0000-4000-8000-000000000123
+Accept: application/json
+
+###
+
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants?limit=101
+Accept: application/json
+
+###
+
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants?unknown=value
+Accept: application/json
+
+###
+POST {{AddisEats.Api_HostAddress}}/api/v1/failures/exception
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Accept: application/problem+json

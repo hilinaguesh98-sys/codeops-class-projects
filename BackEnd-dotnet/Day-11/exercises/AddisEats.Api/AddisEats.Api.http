@@ -1,0 +1,47 @@
+@AddisEats.Api_HostAddress = http://localhost:5120
+
+GET {{AddisEats.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+POST {{AddisEats.Api_HostAddress}}/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "ethiopianMobileNumber": "+251911123456",
+  "password": "<set-a-private-password-of-at-least-12-characters>"
+}
+
+###
+
+POST {{AddisEats.Api_HostAddress}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "ethiopianMobileNumber": "+251911123456",
+  "password": "<the-private-password-you-registered>"
+}
+
+###
+
+GET {{AddisEats.Api_HostAddress}}/api/v1/orders
+Accept: application/json
+
+###
+
+POST {{AddisEats.Api_HostAddress}}/api/v1/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "<refresh-token-from-login>"
+}
+
+###
+
+POST {{AddisEats.Api_HostAddress}}/api/v1/auth/logout
+Content-Type: application/json
+
+{
+  "refreshToken": "<refresh-token-to-revoke>"
+}
