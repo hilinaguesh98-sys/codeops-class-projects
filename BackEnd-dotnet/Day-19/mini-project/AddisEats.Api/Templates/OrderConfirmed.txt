@@ -1,0 +1,7 @@
+Order confirmed
+
+Hello {{CustomerName}},
+
+Your AddisEats order #{{OrderId}} has been confirmed.
+Total: ETB {{TotalEtb}}
+Placed on: {{PlacedOnLocal}} (Addis Ababa)

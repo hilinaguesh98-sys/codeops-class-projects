@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AddisEats")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+87771f0d3cc925bbce2b35b780add292b85a44f2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e35d3d8521859375f8f8c02ef7dc3ba3c37a5ea9")]
 [assembly: System.Reflection.AssemblyProductAttribute("AddisEats")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AddisEats")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
