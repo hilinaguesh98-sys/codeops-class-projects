@@ -10,6 +10,8 @@ Controllers, scoped interfaces/services, singleton in-memory state, middleware, 
 
 See the [API data contract](docs/api-standard.md) for canonical data formats, order validation, and examples.
 
+See the [relational schema design](docs/schema-design.md) for the ER diagram, normalized relations, keys, and delete rules.
+
 ## Route Table
 
 | Method | Path | Purpose | Success | Failure |

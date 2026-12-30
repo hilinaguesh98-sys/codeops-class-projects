@@ -36,6 +36,7 @@
     },
     "amountSantim": {
       "type": "integer",
+      "description": "Final total in santim: selected menu-item prices plus the restaurant delivery fee at placement.",
       "minimum": 1,
       "maximum": 100000000
     },

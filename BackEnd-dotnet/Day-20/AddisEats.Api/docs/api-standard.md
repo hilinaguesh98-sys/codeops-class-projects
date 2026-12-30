@@ -28,9 +28,13 @@ the valid and invalid examples are in [`fixtures/`](../fixtures/).
 | `customerId` | Required case-sensitive string, 1–128 characters. |
 | `phone` | Required E.164 Ethiopian mobile number. |
 | `deliveryAddress` | Required string, 5–300 characters. |
-| `amountSantim` | Required integer, 1–100,000,000 santim (ETB 0.01–1,000,000.00). |
+| `amountSantim` | Required integer, 1–100,000,000 santim (ETB 0.01–1,000,000.00); the final total including the restaurant's delivery fee. |
 | `currency` | Required string; the only allowed value is `ETB`. |
 | `menuItemIds` | Required array of 1–100 unique positive integer IDs. |
+
+The server calculates the expected total from the selected menu-item prices and
+the restaurant's delivery fee at placement; it rejects a request whose
+`amountSantim` does not match.
 
 Unknown properties are rejected. `order.schema.json` is the authoritative
 machine-readable definition.
