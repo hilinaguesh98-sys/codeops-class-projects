@@ -1,0 +1,9 @@
+{
+  "restaurantId": 7,
+  "customerId": "customer-7",
+  "phone": "+251911234567",
+  "deliveryAddress": "Bole Road, Addis Ababa",
+  "amountSantim": 18500,
+  "currency": "ETB",
+  "menuItemIds": [12, 42]
+}

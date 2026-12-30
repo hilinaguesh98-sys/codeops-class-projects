@@ -8,6 +8,8 @@ This ASP.NET Core Web API is a learning implementation for the Addis Eats backen
 
 Controllers, scoped interfaces/services, singleton in-memory state, middleware, JWT authentication, resource authorization, SignalR, local file storage, queued email output, fake AI classification, and health checks.
 
+See the [API data contract](docs/api-standard.md) for canonical data formats, order validation, and examples.
+
 ## Route Table
 
 | Method | Path | Purpose | Success | Failure |
